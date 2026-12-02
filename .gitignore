@@ -4,3 +4,11 @@
 .Ruserdata
 
 data/
+scripts/01-fix-dendro-jumps.R
+scripts/02-calculating-sfd.R
+scripts/comparing-configs.R
+scripts/extra-sap-flux.R
+scripts/old_data_modelling.R
+scripts/old-data.R
+scripts/testing-600.R
+scripts/troubleshooting.R

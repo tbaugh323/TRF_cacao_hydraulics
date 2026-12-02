@@ -3,14 +3,13 @@ library(tidyverse)
 library(plantecophys)
 theme_set(theme_bw())
 
-# Looking to check
+# When it rained during my project
+rects_rain <- read_csv("data/met_data/rects_rain.csv")
+
+# Looking to confirm rain events
 met2 <- read_csv("data/met_data/Met-2_R1192-Processed.csv") |> 
   mutate(DateTime_MST = lubridate::force_tz(DateTime_MST, tzone = "MST")) |> 
   mutate(VPD = RHtoVPD(RH_SHT31_., AirTemp_SHT31_C))
-
-met2 |> 
-  ggplot(aes(x = DateTime_MST, y = AirTemp_SHT31_C)) +
-  geom_point()
 
 met2 |> 
   ggplot(aes(x = DateTime_MST, y = VPD)) +
@@ -24,12 +23,6 @@ met8 <- read_csv("data/met_data/Met-8_R1171-Processed.csv") |>
 
 met8 |> 
   ggplot(aes(x = DateTime_MST, y = AirTemp_SHT31_C)) +
-  geom_point() +
-  geom_vline(data = rects_rain, aes(xintercept = date),
-             linetype = "dashed", linewidth = 1, color = "navy", alpha = 0.6)
-
-met8 |> 
-  ggplot(aes(x = DateTime_MST, y = VPD)) +
   geom_point() +
   geom_vline(data = rects_rain, aes(xintercept = date),
              linetype = "dashed", linewidth = 1, color = "navy", alpha = 0.6)
