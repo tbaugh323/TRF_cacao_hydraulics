@@ -54,6 +54,7 @@ sv_wp |>
   # filter(canopy == "Upper canopy") |>
   filter(VhrmHRM5 <= 8) |> 
   filter(location == "EB" | location == "LB") |> 
+  filter(!is.na(VhrmHRM5), !is.na(wp_m)) |> 
   mutate(location = case_when(location == "EB" ~ "Upper canopy (east branch)",
                               location == "LB" ~ "Lower canopy (lower branch)")) |> 
   ggplot(aes(x = VhrmHRM5, y = wp_m)) +

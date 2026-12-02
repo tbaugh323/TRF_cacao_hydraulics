@@ -82,7 +82,8 @@ sv_timeseries <- sv_all |>
   geom_vline(data = rects_rain, aes(xintercept = date),
              linetype = "dashed", linewidth = 1, color = "navy", alpha = 0.6) +
   geom_hline(aes(yintercept = 0), color = "gray40") +
-  geom_point(aes(color = Tree_ID), size = 2) +
+  # geom_point(aes(color = Tree_ID), size = 2) +
+  geom_line(aes(color = Tree_ID), linewidth = 1.3) +
   scale_color_manual(values = c("#d95f02", "#1b9e77")) +
   facet_wrap(~ Tree_ID_location, ncol = 1) +
   labs(x = "Date", y = expression(paste("Sap velocity at 5 mm (", V["s,5"], ") (cm/hr)"))) +

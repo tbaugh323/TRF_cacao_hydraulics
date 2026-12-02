@@ -47,11 +47,12 @@ dendro_wp_lms <- dendro_wp_lms |> filter(!is.na(Tree_ID)) |>
 
 # plotting
 dendro_wp |> 
+  filter(Tree_ID != "BioR1170") |> 
   mutate(condition = case_when(condition == "drought" ~ "Drought",
                                condition == "predrought" ~ "Predrought",
                                condition == "recovery" ~ "Recovery")) |>
   ggplot(aes(x = PD_m, y = twd_min)) +
-  geom_abline(data = dendro_wp_lms, aes(slope = lambda_twd, 
+  geom_abline(data = dendro_wp_lms |> filter(Tree_ID != "BioR1170"), aes(slope = lambda_twd, 
                                         intercept = intercept), linewidth = 1) +
   geom_point(aes(color = factor(condition, 
                                 levels = c("Predrought", "Drought", "Recovery"))), 
