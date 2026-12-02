@@ -76,7 +76,6 @@ deltas |>
         legend.title = element_text(size = 15),
         legend.text = element_text(size = 13))
 
-# raw_timeseries <- clean_all_data |>
 clean_all_data |> 
   mutate(condition = factor(condition, levels = c("predrought", "drought", "recovery"))) |> 
   ggplot(aes(x = Time, y = gsw)) +
